@@ -135,5 +135,4 @@ def delete_student(student_id):
 create_table()
 
 if __name__ == "__main__":
-    # Local classroom demonstration only. Do not use Flask's debug server publicly.
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=10000)
