@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | Children's Health Profile{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">STUDENT DETAILS</p><h1>{{ page_title }}</h1>
+    <p class="subtext">Fields marked * are required. Use made-up details for this school demonstration.</p>
+    <form method="POST" class="profile-form">
+        <label>Student name *<input name="student_name" required maxlength="80" value="{{ student.student_name or '' }}" placeholder="Example: Anu"></label>
+        <div class="two-col">
+            <label>Class *<input name="class_name" required value="{{ student.class_name or '' }}" placeholder="Example: 10 A"></label>
+            <label>Age *<input type="number" name="age" min="1" max="18" required value="{{ student.age or '' }}"></label>
+        </div>
+        <label>Blood group *<select name="blood_group" required><option value="">Select blood group</option>
+        {% for group in ["A+","A-","B+","B-","AB+","AB-","O+","O-","Unknown"] %}<option value="{{ group }}" {% if student.blood_group == group %}selected{% endif %}>{{ group }}</option>{% endfor %}
+        </select></label>
+        <div class="two-col">
+            <label>Height (cm)<input type="number" step="0.1" min="1" name="height_cm" value="{{ student.height_cm or '' }}" placeholder="Example: 145"></label>
+            <label>Weight (kg)<input type="number" step="0.1" min="1" name="weight_kg" value="{{ student.weight_kg or '' }}" placeholder="Example: 38"></label>
+        </div>
+        <label>General note (optional)<textarea name="notes" rows="3" maxlength="250" placeholder="Do not enter private medical details.">{{ student.notes or '' }}</textarea></label>
+        <div class="form-actions"><button class="button" type="submit">Save Profile</button><a class="cancel" href="{{ url_for('home') }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}
